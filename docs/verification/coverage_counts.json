@@ -1,0 +1,54 @@
+{
+ "all": {
+  "N": 85,
+  "implemented": 71,
+  "partial": 12,
+  "missing": 2,
+  "verified": 64,
+  "verify_pass": 72,
+  "failed": 0,
+  "blocked": 1,
+  "not_run": 12,
+  "implementation_coverage": "71/85 = 83.52941176470588%",
+  "verified_coverage": "64/85 = 75.29411764705883%"
+ },
+ "critical": {
+  "N": 15,
+  "implemented": 15,
+  "partial": 0,
+  "missing": 0,
+  "verified": 13,
+  "verify_pass": 13,
+  "failed": 0,
+  "blocked": 0,
+  "not_run": 2,
+  "implementation_coverage": "15/15 = 100.0%",
+  "verified_coverage": "13/15 = 86.66666666666667%"
+ },
+ "core": {
+  "N": 65,
+  "implemented": 55,
+  "partial": 9,
+  "missing": 1,
+  "verified": 50,
+  "verify_pass": 58,
+  "failed": 0,
+  "blocked": 1,
+  "not_run": 6,
+  "implementation_coverage": "55/65 = 84.61538461538461%",
+  "verified_coverage": "50/65 = 76.92307692307693%"
+ },
+ "enhancement": {
+  "N": 5,
+  "implemented": 1,
+  "partial": 3,
+  "missing": 1,
+  "verified": 1,
+  "verify_pass": 1,
+  "failed": 0,
+  "blocked": 0,
+  "not_run": 4,
+  "implementation_coverage": "1/5 = 20.0%",
+  "verified_coverage": "1/5 = 20.0%"
+ }
+}

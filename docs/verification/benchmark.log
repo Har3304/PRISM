@@ -1,0 +1,10 @@
+# command: python3 scripts/benchmark.py
+# started_utc: 2026-12-22T11:36:55Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+dev baseline 66/120 = 55.0% | prism precision 66/66 = 100.0% recall 66/66 = 100.0%
+held_out baseline 121/200 = 60.5% | prism precision 121/121 = 100.0% recall 121/121 = 100.0%
+stale: 0 of 10
+
+# exit_code: 0

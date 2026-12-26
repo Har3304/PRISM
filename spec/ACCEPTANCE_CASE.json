@@ -1,0 +1,41 @@
+{
+  "inputs": {
+    "currency": "USD",
+    "plan": "Team",
+    "unit": "seat/month",
+    "snapshots": [
+      [
+        "old footer",
+        20
+      ],
+      [
+        "new footer",
+        20
+      ],
+      [
+        "new footer",
+        25
+      ]
+    ],
+    "deals": [
+      [
+        "Team",
+        4000
+      ],
+      [
+        "Team",
+        6000
+      ],
+      [
+        "Solo",
+        8000
+      ]
+    ]
+  },
+  "expected": {
+    "material_changes": 1,
+    "growth_pct": 25,
+    "exposure": 10000,
+    "after_retraction": "invalid"
+  }
+}

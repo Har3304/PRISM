@@ -1,0 +1,98 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/PRISM
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5
+collecting ... collected 24 items
+
+tests/browser/test_ui.py::test_acceptance_case_through_the_ui PASSED     [  4%]
+tests/browser/test_ui.py::test_reset_and_alternative_input PASSED        [  8%]
+tests/browser/test_ui.py::test_ask_panel_links_to_evidence_and_previews_before_changing PASSED [ 12%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-neural-nexus] PASSED [ 16%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-porcelain] PASSED [ 20%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-blueprint] PASSED [ 25%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-copper-atelier] PASSED [ 29%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-orchid] PASSED [ 33%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[light-field-notes] PASSED [ 37%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-neural-nexus] PASSED [ 41%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-porcelain] PASSED [ 45%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-blueprint] PASSED [ 50%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-copper-atelier] PASSED [ 54%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-orchid] PASSED [ 58%]
+tests/browser/test_ui.py::test_every_preset_and_variant_renders_with_readable_text[dark-field-notes] PASSED [ 62%]
+tests/browser/test_ui.py::test_responsive_layouts[390] PASSED            [ 66%]
+tests/browser/test_ui.py::test_responsive_layouts[768] PASSED            [ 70%]
+tests/browser/test_ui.py::test_responsive_layouts[1440] PASSED           [ 75%]
+tests/browser/test_ui.py::test_theme_switch_preserves_selection_filter_edits_and_running_task FAILED [ 79%]
+tests/browser/test_ui.py::test_theme_persists_across_reload_without_flash_and_supports_undo_reset_import PASSED [ 83%]
+tests/browser/test_ui.py::test_keyboard_operation_and_reduced_motion FAILED [ 87%]
+tests/browser/test_ui.py::test_chart_and_table_agree_with_stored_data PASSED [ 91%]
+tests/browser/test_ui.py::test_empty_denied_offline_and_stale_states PASSED [ 95%]
+tests/browser/test_ui.py::test_app_runs_under_its_content_security_policy PASSED [100%]
+
+=================================== FAILURES ===================================
+_____ test_theme_switch_preserves_selection_filter_edits_and_running_task ______
+
+page = <Page url='http://127.0.0.1:33679/w/f91b0922b06c4991b4b4e5cf8d7053cc/signals?show=material'>
+
+    def test_theme_switch_preserves_selection_filter_edits_and_running_task(page):
+        """Switch every preset while a run is paused mid-way and a review edit is unsaved."""
+        open_demo(page, run=True)
+        page.get_by_role("button", name="Stage capture").click()  # stage a 31 capture, then pause a run half-way through it
+        page.wait_for_function("document.querySelector('.runbar-status')?.textContent.includes('staged')")
+        page.get_by_test_id("step").click()
+        page.wait_for_function("document.querySelector('.runbar-status b')?.textContent.startsWith('1/')")
+        page.get_by_role("radiogroup", name="Filter changes").get_by_role("radio", name="Material").click()
+        page.get_by_role("button", name="Sales briefing").click()
+        box = page.get_by_label("Talking point 1")
+        box.fill("Unsaved wording kept across themes")
+        scroll = page.evaluate("window.scrollTo(0, 120), window.scrollY")
+        for preset in PRESETS:
+            set_theme(page, preset)
+            assert page.get_by_label("Talking point 1").input_value() == "Unsaved wording kept across themes"
+            # fonts differ per preset, so the browser's scroll anchoring may nudge by a few pixels to keep the same content in view
+            assert abs(page.evaluate("window.scrollY") - scroll) <= 12
+            assert page.get_by_label("Talking point 1").bounding_box()["y"] > 0
+        assert "show=material" in page.url and "/briefing" in page.url
+        page.get_by_role("button", name="Market signals").click()
+        assert page.get_by_role("radio", name="Material").get_attribute("aria-checked") == "true"
+        assert page.locator("[data-testid=change-cosmetic]").count() == 0
+>       assert page.locator(".runbar .pill[data-status=paused]").count() == 1 and page.locator(".runbar-status b").first.inner_text().startswith("1/")
+E       AssertionError: assert (0 == 1)
+E        +  where 0 = count()
+E        +    where count = <Locator frame=<Frame name= url='http://127.0.0.1:33679/w/f91b0922b06c4991b4b4e5cf8d7053cc/signals?show=material'> selector='.runbar .pill[data-status=paused]'>.count
+E        +      where <Locator frame=<Frame name= url='http://127.0.0.1:33679/w/f91b0922b06c4991b4b4e5cf8d7053cc/signals?show=material'> selector='.runbar .pill[data-status=paused]'> = locator('.runbar .pill[data-status=paused]')
+E        +        where locator = <Page url='http://127.0.0.1:33679/w/f91b0922b06c4991b4b4e5cf8d7053cc/signals?show=material'>.locator
+
+tests/browser/test_ui.py:185: AssertionError
+__________________ test_keyboard_operation_and_reduced_motion __________________
+
+browser = <Browser type=<BrowserType name=chromium executable_path=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome> version=158.0.8127.107>
+server = 'http://127.0.0.1:33679'
+
+    def test_keyboard_operation_and_reduced_motion(browser, server):
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce", base_url=server, bypass_csp=True)
+        ctx.set_default_timeout(10000)
+        page = ctx.new_page()
+        open_demo(page)
+        speed = "parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--t'))"
+        assert page.evaluate(speed) == 0  # default motion setting is "system", and this browser context asks for reduced motion
+        page.reload()  # start keyboard navigation from the top of the document, as a keyboard user arriving on the page would
+        page.wait_for_selector("[data-testid=change-material]")
+        page.keyboard.press("Tab")
+        assert page.evaluate("document.activeElement.className") == "skip"
+        page.keyboard.press("Enter")
+        order = []
+        for _ in range(12):
+            page.keyboard.press("Tab")
+            order.append(page.evaluate("(document.activeElement.getAttribute('data-testid') || document.activeElement.textContent || '').trim().slice(0, 14)"))
+            outline = page.evaluate("getComputedStyle(document.activeElement).outlineStyle")
+            assert outline != "none", order[-1]  # focus is always visible
+>       assert "step" in order or "run-all" in order or "Reset demo" in order
+E       AssertionError: assert ('step' in ['reset-demo', '', 'Stage capture', 'All', 'Material', 'Cosmetic', ...] or 'run-all' in ['reset-demo', '', 'Stage capture', 'All', 'Material', 'Cosmetic', ...] or 'Reset demo' in ['reset-demo', '', 'Stage capture', 'All', 'Material', 'Cosmetic', ...])
+
+tests/browser/test_ui.py:256: AssertionError
+=========================== short test summary info ============================
+FAILED tests/browser/test_ui.py::test_theme_switch_preserves_selection_filter_edits_and_running_task
+FAILED tests/browser/test_ui.py::test_keyboard_operation_and_reduced_motion
+======================== 2 failed, 22 passed in 50.83s =========================

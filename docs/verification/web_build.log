@@ -1,0 +1,20 @@
+# command: npm --prefix frontend run build
+# started_utc: 2026-12-22T11:35:54Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+
+> prism-web@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 48 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.86 kB │ gzip:  0.99 kB
+dist/assets/index-BBqye03G.css   25.52 kB │ gzip:  6.04 kB
+dist/assets/index-BnZLwr7h.js   242.42 kB │ gzip: 76.08 kB
+✓ built in 721ms
+
+# exit_code: 0

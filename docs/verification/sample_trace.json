@@ -1,0 +1,851 @@
+{
+ "note": "Produced by scripts/export_docs.py in offline mode on synthetic demo data. origin=deterministic means no model was involved.",
+ "pipeline_run": {
+  "run": {
+   "id": "a0a6541675fd4d319b8c9238d904c64c",
+   "kind": "process",
+   "status": "succeeded",
+   "mode": "offline",
+   "step_mode": false,
+   "params": {
+    "source_id": "1f0498a30b144b8c9613d2055c07f6ef",
+    "through": "card",
+    "trigger": "manual",
+    "assumptions": null
+   },
+   "steps_total": 10,
+   "steps_done": 10,
+   "next_step": null,
+   "result": {
+    "material_changes": 1,
+    "cosmetic_changes": 1,
+    "revalidated": {
+     "exposures": 0,
+     "cards": 0,
+     "pending_actions": 0
+    }
+   },
+   "error": null,
+   "cancel_requested": false,
+   "created_at": "2026-12-22T11:37:00Z",
+   "finished_at": "2026-12-22T11:37:00Z",
+   "run_id": "a0a6541675fd4d319b8c9238d904c64c"
+  },
+  "events": [
+   {
+    "seq": 1,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "system",
+    "type": "status",
+    "origin": "deterministic",
+    "tool": null,
+    "decision": "planned 10 step(s) for 2 staged capture(s)",
+    "params": {},
+    "result": {
+     "steps": [
+      "normalize",
+      "diff",
+      "analyze",
+      "skeptic",
+      "normalize",
+      "diff",
+      "analyze",
+      "skeptic",
+      "exposure",
+      "card"
+     ]
+    },
+    "evidence": [],
+    "duration_ms": 0,
+    "cost": null
+   },
+   {
+    "seq": 2,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "watcher",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "normalize",
+    "decision": "capture v2: 8 passages, 2 tagged as navigation noise",
+    "params": {
+     "document_id": "cd4189d2a4bf493da50d40a9e636c509",
+     "version": 2,
+     "sha256": "dbfd6c9298d4"
+    },
+    "result": {
+     "passages": 8,
+     "rejected_mentions": 0
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "5adc0c965c1d4a48acdbda3a0e0290ad",
+      "version": 2
+     }
+    ],
+    "duration_ms": 1,
+    "cost": null
+   },
+   {
+    "seq": 3,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "watcher",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "diff",
+    "decision": "capture v2: 1 changed region(s) against the previous capture",
+    "params": {
+     "document_id": "cd4189d2a4bf493da50d40a9e636c509"
+    },
+    "result": {
+     "hunks": 1,
+     "content_hunks": 0,
+     "noise_hunks": 1
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "5adc0c965c1d4a48acdbda3a0e0290ad",
+      "version": 2
+     }
+    ],
+    "duration_ms": 2,
+    "cost": null
+   },
+   {
+    "seq": 4,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "analyst",
+    "type": "decision",
+    "origin": "deterministic",
+    "tool": "analyze",
+    "decision": "cosmetic: only navigation/boilerplate passages differ",
+    "params": {
+     "document_id": "cd4189d2a4bf493da50d40a9e636c509"
+    },
+    "result": {
+     "classification": "cosmetic",
+     "kind": "text",
+     "plan": null
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "5adc0c965c1d4a48acdbda3a0e0290ad",
+      "version": 2
+     },
+     {
+      "type": "change",
+      "id": "3771f0983aa443ccb7c781a0b8280ae2"
+     }
+    ],
+    "duration_ms": 3,
+    "cost": null
+   },
+   {
+    "seq": 5,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "watcher",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "normalize",
+    "decision": "capture v3: 8 passages, 2 tagged as navigation noise",
+    "params": {
+     "document_id": "cdbfc7c98c964e40bd855623f5630d73",
+     "version": 3,
+     "sha256": "059d2bf22695"
+    },
+    "result": {
+     "passages": 8,
+     "rejected_mentions": 0
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "17ca9420ee63436f8060b4f5bbb27feb",
+      "version": 3
+     }
+    ],
+    "duration_ms": 1,
+    "cost": null
+   },
+   {
+    "seq": 6,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "watcher",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "diff",
+    "decision": "capture v3: 1 changed region(s) against the previous capture",
+    "params": {
+     "document_id": "cdbfc7c98c964e40bd855623f5630d73"
+    },
+    "result": {
+     "hunks": 1,
+     "content_hunks": 1,
+     "noise_hunks": 0
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "17ca9420ee63436f8060b4f5bbb27feb",
+      "version": 3
+     }
+    ],
+    "duration_ms": 1,
+    "cost": null
+   },
+   {
+    "seq": 7,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "analyst",
+    "type": "decision",
+    "origin": "deterministic",
+    "tool": "analyze",
+    "decision": "material: price changed from 20 to 25 USD per seat per month",
+    "params": {
+     "document_id": "cdbfc7c98c964e40bd855623f5630d73"
+    },
+    "result": {
+     "classification": "material",
+     "kind": "price",
+     "plan": "Team"
+    },
+    "evidence": [
+     {
+      "type": "snapshot",
+      "id": "17ca9420ee63436f8060b4f5bbb27feb",
+      "version": 3
+     },
+     {
+      "type": "change",
+      "id": "004acd46b324410fa80b6db6d1ee8d5b"
+     }
+    ],
+    "duration_ms": 3,
+    "cost": null
+   },
+   {
+    "seq": 8,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "skeptic",
+    "type": "decision",
+    "origin": "deterministic",
+    "tool": "skeptic_review",
+    "decision": "verdict warn on price change for plan 'Team'",
+    "params": {
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    "result": {
+     "verdict": "warn",
+     "checks": [
+      {
+       "name": "plan_scope",
+       "status": "pass",
+       "detail": "applies to plan 'Team' only; 0 other plan(s) changed in the same capture"
+      },
+      {
+       "name": "corroboration",
+       "status": "warn",
+       "detail": "1 active source(s) state the new value; single-source claim, not independently corroborated"
+      },
+      {
+       "name": "unit_consistency",
+       "status": "pass",
+       "detail": "billing unit seat -> seat"
+      },
+      {
+       "name": "deal_scope",
+       "status": "pass",
+       "detail": "2 deal(s) reference this competitor plan"
+      }
+     ]
+    },
+    "evidence": [
+     {
+      "type": "change",
+      "id": "004acd46b324410fa80b6db6d1ee8d5b"
+     }
+    ],
+    "duration_ms": 4,
+    "cost": null
+   },
+   {
+    "seq": 9,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "analyst",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "compute_exposure",
+    "decision": "2 applicable deal(s); exposure USD 10000 (not a loss forecast)",
+    "params": {
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b",
+     "assumptions": {
+      "stages": [
+       "open"
+      ],
+      "match_region": true,
+      "overrides": {}
+     }
+    },
+    "result": {
+     "exposure_total": "10000",
+     "applicable_count": 2,
+     "growth_pct": "25"
+    },
+    "evidence": [
+     {
+      "type": "change",
+      "id": "004acd46b324410fa80b6db6d1ee8d5b"
+     },
+     {
+      "type": "exposure",
+      "id": "a83b531b5bbe438baf670a81eb176af3"
+     }
+    ],
+    "duration_ms": 6,
+    "cost": null
+   },
+   {
+    "seq": 10,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "editor",
+    "type": "step",
+    "origin": "deterministic",
+    "tool": "draft_card",
+    "decision": "drafted 'Northwind Desk Team plan increased (+25%)' - expires 2027-01-21T11:37:00Z; needs human review",
+    "params": {
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    "result": {
+     "status": "draft",
+     "talking_points": 2
+    },
+    "evidence": [
+     {
+      "type": "card",
+      "id": "2cfd5e35ec7b4840984f6f36a4684dd7"
+     }
+    ],
+    "duration_ms": 4,
+    "cost": null
+   },
+   {
+    "seq": 11,
+    "ts": "2026-12-22T11:37:00Z",
+    "role": "system",
+    "type": "status",
+    "origin": "deterministic",
+    "tool": null,
+    "decision": "run complete",
+    "params": {},
+    "result": {
+     "material_changes": 1,
+     "cosmetic_changes": 1,
+     "revalidated": {
+      "exposures": 0,
+      "cards": 0,
+      "pending_actions": 0
+     }
+    },
+    "evidence": [],
+    "duration_ms": 0,
+    "cost": null
+   }
+  ]
+ },
+ "ask_before_retraction": {
+  "answer": {
+   "run_id": "2a12e89c2c7c48d8a2354591e23190b1",
+   "answer": "2 open deal(s) depend on the Team price: D01, D02. Combined exposure is USD 10000; D03 excluded (deal references plan 'Solo', not 'Team'). Price change: +25%. Exposure is not a loss forecast.",
+   "status": "deterministic",
+   "planner": "offline rule planner (fixed decision policy, no model)",
+   "evidence": [
+    {
+     "type": "change",
+     "id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    {
+     "type": "source",
+     "id": "1f0498a30b144b8c9613d2055c07f6ef"
+    },
+    {
+     "type": "deal",
+     "id": "D01"
+    },
+    {
+     "type": "deal",
+     "id": "D02"
+    }
+   ],
+   "challenges": [],
+   "proposed_actions": [
+    {
+     "action": "draft_card",
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b",
+     "label": "Preview a briefing draft for this change"
+    }
+   ],
+   "usage": {
+    "model_calls": 0,
+    "tokens": 0,
+    "cost": "0",
+    "cost_known": true,
+    "usage_estimated": false
+   }
+  },
+  "trace": {
+   "run": {
+    "id": "2a12e89c2c7c48d8a2354591e23190b1",
+    "kind": "ask",
+    "status": "succeeded",
+    "mode": "offline",
+    "step_mode": false,
+    "params": {
+     "question": "Which deals depend on the new Team price?",
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    "steps_total": 0,
+    "steps_done": 0,
+    "next_step": null,
+    "result": {
+     "answer": "2 open deal(s) depend on the Team price: D01, D02. Combined exposure is USD 10000; D03 excluded (deal references plan 'Solo', not 'Team'). Price change: +25%. Exposure is not a loss forecast.",
+     "status": "deterministic",
+     "planner": "offline rule planner (fixed decision policy, no model)",
+     "tools": [
+      "get_change",
+      "find_deals",
+      "compute_exposure"
+     ],
+     "evidence": [
+      {
+       "type": "change",
+       "id": "004acd46b324410fa80b6db6d1ee8d5b"
+      },
+      {
+       "type": "source",
+       "id": "1f0498a30b144b8c9613d2055c07f6ef"
+      },
+      {
+       "type": "deal",
+       "id": "D01"
+      },
+      {
+       "type": "deal",
+       "id": "D02"
+      }
+     ],
+     "challenges": [],
+     "proposed_actions": [
+      {
+       "action": "draft_card",
+       "change_id": "004acd46b324410fa80b6db6d1ee8d5b",
+       "label": "Preview a briefing draft for this change"
+      }
+     ],
+     "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "cost": "0",
+      "cost_known": true,
+      "usage_estimated": false
+     },
+     "question": "Which deals depend on the new Team price?"
+    },
+    "error": null,
+    "cancel_requested": false,
+    "created_at": "2026-12-22T11:37:00Z",
+    "finished_at": "2026-12-22T11:37:00Z",
+    "run_id": "2a12e89c2c7c48d8a2354591e23190b1"
+   },
+   "events": [
+    {
+     "seq": 1,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "system",
+     "type": "status",
+     "origin": "deterministic",
+     "tool": null,
+     "decision": "offline mode: no external requests; using the rule planner",
+     "params": {},
+     "result": {
+      "planner": "offline rule planner (fixed decision policy, no model)",
+      "mode": "offline"
+     },
+     "evidence": [],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 2,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "get_change",
+     "decision": "establish which change the question is about",
+     "params": {
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+     },
+     "result": {
+      "found": true,
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b",
+      "classification": "material",
+      "kind": "price",
+      "competitor": "Northwind Desk",
+      "plan": "Team",
+      "region": "global",
+      "valid": true,
+      "status": "active",
+      "source_id": "1f0498a30b144b8c9613d2055c07f6ef",
+      "source_status": "active",
+      "reason": "price changed from 20 to 25 USD per seat per month",
+      "effective_date": "2026-12-20"
+     },
+     "evidence": [
+      {
+       "type": "change",
+       "id": "004acd46b324410fa80b6db6d1ee8d5b"
+      },
+      {
+       "type": "source",
+       "id": "1f0498a30b144b8c9613d2055c07f6ef"
+      }
+     ],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 3,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "find_deals",
+     "decision": "change is valid: look up deals on this plan",
+     "params": {
+      "competitor": "Northwind Desk",
+      "plan": "Team"
+     },
+     "result": {
+      "competitor": "Northwind Desk",
+      "plan": "Team",
+      "matching": [
+       {
+        "external_id": "D01",
+        "plan": "Team",
+        "stage": "open",
+        "segment": "Mid-market"
+       },
+       {
+        "external_id": "D02",
+        "plan": "Team",
+        "stage": "open",
+        "segment": "Mid-market"
+       }
+      ],
+      "other_plans": [
+       {
+        "external_id": "D03",
+        "plan": "Solo"
+       }
+      ],
+      "count": 2
+     },
+     "evidence": [
+      {
+       "type": "deal",
+       "id": "D01"
+      },
+      {
+       "type": "deal",
+       "id": "D02"
+      }
+     ],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 4,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "compute_exposure",
+     "decision": "matching deals exist: compute their combined value",
+     "params": {
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+     },
+     "result": {
+      "exposure_total": "10000",
+      "currency": "USD",
+      "applicable_count": 2,
+      "growth_pct": "25",
+      "growth_note": null,
+      "included": [
+       "D01",
+       "D02"
+      ],
+      "excluded": [
+       {
+        "external_id": "D03",
+        "reason": "deal references plan 'Solo', not 'Team'"
+       }
+      ],
+      "loss_forecast": null
+     },
+     "evidence": [
+      {
+       "type": "change",
+       "id": "004acd46b324410fa80b6db6d1ee8d5b"
+      },
+      {
+       "type": "deal",
+       "id": "D01"
+      },
+      {
+       "type": "deal",
+       "id": "D02"
+      }
+     ],
+     "duration_ms": 1,
+     "cost": null
+    },
+    {
+     "seq": 5,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "verifier",
+     "type": "decision",
+     "origin": "deterministic",
+     "tool": "verify_answer",
+     "decision": "answer composed directly from tool results (no model text to verify)",
+     "params": {},
+     "result": {
+      "challenges": [],
+      "fallback_after_model_failure": false
+     },
+     "evidence": [],
+     "duration_ms": 0,
+     "cost": null
+    }
+   ]
+  }
+ },
+ "ask_after_retraction": {
+  "answer": {
+   "run_id": "e7f0cdfccdc44286916ee38e22ce167d",
+   "answer": "No deals can be tied to the Team price right now: the change is no longer valid because its source 'Northwind Desk pricing page (synthetic)' was retracted (vendor withdrew the page). There is no valid price evidence, so no exposure is reported. The derived card is 'invalid' (source retracted).",
+   "status": "deterministic",
+   "planner": "offline rule planner (fixed decision policy, no model)",
+   "evidence": [
+    {
+     "type": "change",
+     "id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    {
+     "type": "source",
+     "id": "1f0498a30b144b8c9613d2055c07f6ef"
+    },
+    {
+     "type": "card",
+     "id": "2cfd5e35ec7b4840984f6f36a4684dd7"
+    }
+   ],
+   "challenges": [],
+   "proposed_actions": [],
+   "usage": {
+    "model_calls": 0,
+    "tokens": 0,
+    "cost": "0",
+    "cost_known": true,
+    "usage_estimated": false
+   }
+  },
+  "trace": {
+   "run": {
+    "id": "e7f0cdfccdc44286916ee38e22ce167d",
+    "kind": "ask",
+    "status": "succeeded",
+    "mode": "offline",
+    "step_mode": false,
+    "params": {
+     "question": "Which deals depend on the new Team price?",
+     "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+    },
+    "steps_total": 0,
+    "steps_done": 0,
+    "next_step": null,
+    "result": {
+     "answer": "No deals can be tied to the Team price right now: the change is no longer valid because its source 'Northwind Desk pricing page (synthetic)' was retracted (vendor withdrew the page). There is no valid price evidence, so no exposure is reported. The derived card is 'invalid' (source retracted).",
+     "status": "deterministic",
+     "planner": "offline rule planner (fixed decision policy, no model)",
+     "tools": [
+      "get_change",
+      "get_source_status",
+      "get_card_status"
+     ],
+     "evidence": [
+      {
+       "type": "change",
+       "id": "004acd46b324410fa80b6db6d1ee8d5b"
+      },
+      {
+       "type": "source",
+       "id": "1f0498a30b144b8c9613d2055c07f6ef"
+      },
+      {
+       "type": "card",
+       "id": "2cfd5e35ec7b4840984f6f36a4684dd7"
+      }
+     ],
+     "challenges": [],
+     "proposed_actions": [],
+     "usage": {
+      "model_calls": 0,
+      "tokens": 0,
+      "cost": "0",
+      "cost_known": true,
+      "usage_estimated": false
+     },
+     "question": "Which deals depend on the new Team price?"
+    },
+    "error": null,
+    "cancel_requested": false,
+    "created_at": "2026-12-22T11:37:00Z",
+    "finished_at": "2026-12-22T11:37:00Z",
+    "run_id": "e7f0cdfccdc44286916ee38e22ce167d"
+   },
+   "events": [
+    {
+     "seq": 1,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "system",
+     "type": "status",
+     "origin": "deterministic",
+     "tool": null,
+     "decision": "offline mode: no external requests; using the rule planner",
+     "params": {},
+     "result": {
+      "planner": "offline rule planner (fixed decision policy, no model)",
+      "mode": "offline"
+     },
+     "evidence": [],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 2,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "get_change",
+     "decision": "establish which change the question is about",
+     "params": {
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+     },
+     "result": {
+      "found": true,
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b",
+      "classification": "material",
+      "kind": "price",
+      "competitor": "Northwind Desk",
+      "plan": "Team",
+      "region": "global",
+      "valid": false,
+      "status": "invalidated",
+      "source_id": "1f0498a30b144b8c9613d2055c07f6ef",
+      "source_status": "retracted",
+      "reason": "price changed from 20 to 25 USD per seat per month",
+      "effective_date": "2026-12-20"
+     },
+     "evidence": [
+      {
+       "type": "change",
+       "id": "004acd46b324410fa80b6db6d1ee8d5b"
+      },
+      {
+       "type": "source",
+       "id": "1f0498a30b144b8c9613d2055c07f6ef"
+      }
+     ],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 3,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "get_source_status",
+     "decision": "change is not valid: check whether its source was retracted",
+     "params": {
+      "source_id": "1f0498a30b144b8c9613d2055c07f6ef"
+     },
+     "result": {
+      "found": true,
+      "source_id": "1f0498a30b144b8c9613d2055c07f6ef",
+      "name": "Northwind Desk pricing page (synthetic)",
+      "status": "retracted",
+      "retracted_at": "2026-12-22T11:37:00Z",
+      "retract_reason": "vendor withdrew the page"
+     },
+     "evidence": [
+      {
+       "type": "source",
+       "id": "1f0498a30b144b8c9613d2055c07f6ef"
+      }
+     ],
+     "duration_ms": 0,
+     "cost": null
+    },
+    {
+     "seq": 4,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "planner",
+     "type": "tool_call",
+     "origin": "deterministic",
+     "tool": "get_card_status",
+     "decision": "report what happened to the derived card",
+     "params": {
+      "change_id": "004acd46b324410fa80b6db6d1ee8d5b"
+     },
+     "result": {
+      "found": true,
+      "card_id": "2cfd5e35ec7b4840984f6f36a4684dd7",
+      "status": "invalid",
+      "invalid_reason": "source retracted",
+      "expires_at": "2027-01-21T11:37:00Z",
+      "review_deadline": "2026-12-29T11:37:00Z"
+     },
+     "evidence": [
+      {
+       "type": "card",
+       "id": "2cfd5e35ec7b4840984f6f36a4684dd7"
+      }
+     ],
+     "duration_ms": 2,
+     "cost": null
+    },
+    {
+     "seq": 5,
+     "ts": "2026-12-22T11:37:00Z",
+     "role": "verifier",
+     "type": "decision",
+     "origin": "deterministic",
+     "tool": "verify_answer",
+     "decision": "answer composed directly from tool results (no model text to verify)",
+     "params": {},
+     "result": {
+      "challenges": [],
+      "fallback_after_model_failure": false
+     },
+     "evidence": [],
+     "duration_ms": 0,
+     "cost": null
+    }
+   ]
+  }
+ }
+}

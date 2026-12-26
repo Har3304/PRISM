@@ -1,0 +1,15 @@
+# command: python3 -m venv /tmp/cleanenv2 && pip install -r requirements.lock && pip install -e . --no-deps && env -i PATH=/usr/bin:/bin python -m prism demo-check
+# started_utc: 2026-12-22T11:38:06Z
+# cwd: /tmp (outside the repository), environment cleared with env -i
+
+{
+  "run_status": "succeeded",
+  "material_changes": 1,
+  "cosmetic_changes": 1,
+  "growth_pct": "25",
+  "exposure_total": "10000",
+  "applicable": 2,
+  "card_after_retraction": "invalid"
+}
+
+# exit_code: 0

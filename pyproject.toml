@@ -1,0 +1,49 @@
+[project]
+name = "prism-ci"
+version = "0.1.0"
+description = "PRISM - change-to-deal simulator for competitive intelligence"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "pydantic>=2.7",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "playwright>=1.45"]
+postgres = ["psycopg[binary]>=3.1"]
+
+[project.scripts]
+prism = "prism.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+markers = ["browser: real-browser tests (need Chrome + built frontend)"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["backend", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "backend"
+packages = ["prism"]
+ignore_missing_imports = true
+check_untyped_defs = true

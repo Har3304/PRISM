@@ -1,0 +1,9 @@
+# command: python3 -m pytest tests/browser -q -p no:cacheprovider
+# started_utc: 2026-12-22T11:35:58Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+........................                                                 [100%]
+24 passed in 55.73s
+
+# exit_code: 0

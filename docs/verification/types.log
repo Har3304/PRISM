@@ -1,0 +1,8 @@
+# command: python3 -m mypy
+# started_utc: 2026-12-22T11:35:20Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+Success: no issues found in 28 source files
+
+# exit_code: 0

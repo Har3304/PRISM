@@ -1,0 +1,21 @@
+# command: npm --prefix frontend test
+# started_utc: 2026-12-22T11:35:58Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+
+> prism-web@0.1.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /home/claude/PRISM/frontend
+
+ ✓ src/theme/tokens.test.ts (31 tests) 104ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  17:05:58
+   Duration  327ms (transform 56ms, setup 0ms, collect 70ms, tests 104ms, environment 0ms, prepare 35ms)
+
+
+# exit_code: 0

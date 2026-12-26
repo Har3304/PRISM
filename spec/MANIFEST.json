@@ -1,0 +1,36 @@
+{
+  "project": "PRISM",
+  "title": "Competitive intelligence",
+  "original_master_sha256": "6ee5166d427a219d5b4da2909b5ad50ab61ed513115eb3974e04bf80b71f9123",
+  "missing_image_files": [],
+  "files": {
+    "PRISM_MASTER_PROMPT.md": {
+      "sha256": "bacae9a01ab791e45770ef88bd3aed4c8102602d45d09d16bc7b3ca4d6b67ace",
+      "bytes": 23888
+    },
+    "CLAUDE_INSTRUCTIONS.md": {
+      "sha256": "c77101425bc1711e235e330fe57e85aef2e8ec94c2a5b6624fe15c011b589d26",
+      "bytes": 3802
+    },
+    "ACCEPTANCE_CASE.json": {
+      "sha256": "188d2dac8a10d54ca8711e882441e037898eda45335e7125fe7e1827b29357b9",
+      "bytes": 550
+    },
+    "DESIGN_PREVIEW.html": {
+      "sha256": "9647f1f886bf5142203d1f1be0e4bf2068c3f409f0d137e32e90c5539475768e",
+      "bytes": 11440
+    },
+    "Reference_Images/01_Market_signals.png": {
+      "sha256": "0ed5d7c4141daa6eb329d98453dd7522843c965d86d014da4fcbc2f854da129b",
+      "bytes": 139635
+    },
+    "Reference_Images/02_Deal_exposure.png": {
+      "sha256": "f9475fb5772cfc57a920b1513b1641261373c5ea19024045944de44264c4b1bf",
+      "bytes": 125658
+    },
+    "Reference_Images/03_Sales_briefing.png": {
+      "sha256": "5965903960b14de0c61942e269b5fb54c705e3dee9491c898a3f8122b135e97a",
+      "bytes": 134834
+    }
+  }
+}

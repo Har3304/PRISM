@@ -1,0 +1,8 @@
+# command: python3 -m ruff check backend tests scripts
+# started_utc: 2026-12-22T11:35:20Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+All checks passed!
+
+# exit_code: 0

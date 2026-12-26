@@ -1,0 +1,8 @@
+# command: python3 scripts/export_docs.py
+# started_utc: 2026-12-22T11:36:59Z
+# cwd: /home/claude/PRISM
+# working_tree: no commit (working tree only)
+
+wrote docs/api/openapi.json and docs/verification/sample_trace.json
+
+# exit_code: 0

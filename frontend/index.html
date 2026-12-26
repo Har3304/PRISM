@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>PRISM - competitive intelligence</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 29 16 16 29 3 16z' fill='none' stroke='%239a6bd6' stroke-width='3'/%3E%3C/svg%3E" />
+    <script>
+      // No-flash theme bootstrap: apply the last resolved tokens before first paint.
+      // The cache is written by the app; it is re-validated here because localStorage is untrusted.
+      (function () {
+        try {
+          var c = JSON.parse(localStorage.getItem("prism.theme.cache") || "null");
+          if (!c || c.v !== 1) return;
+          var dark = c.scheme === "dark" || (c.scheme === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+          var vars = dark ? c.dark : c.light, root = document.documentElement, ok = /^[#(),.%\w\s'"-]{1,120}$/;
+          for (var k in vars) if (/^--[a-z0-9-]{1,40}$/.test(k) && ok.test(vars[k])) root.style.setProperty(k, vars[k]);
+          ["preset", "density", "motion", "contrast"].forEach(function (a) {
+            if (/^[a-z-]{1,20}$/.test(c[a] || "")) root.setAttribute("data-" + a, c[a]);
+          });
+          if (typeof c.fs === "number" && c.fs >= 13 && c.fs <= 23) root.style.fontSize = c.fs + "px";
+          root.setAttribute("data-scheme", dark ? "dark" : "light");
+          root.style.colorScheme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

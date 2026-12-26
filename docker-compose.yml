@@ -1,0 +1,30 @@
+# docker compose up --build   ->  http://127.0.0.1:8000
+# Runs fully offline on SQLite. Put optional settings in .env (see .env.example); it is not copied into the image.
+services:
+  prism:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - prism-data:/data
+    restart: unless-stopped
+
+  # Optional PostgreSQL (UNVERIFIED in this repository's test runs - see COMPLETION_REPORT.md):
+  #   docker compose --profile postgres up --build
+  #   and set PRISM_DATABASE_URL=postgresql+psycopg://prism:prism@db:5432/prism in .env
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: prism
+      POSTGRES_PASSWORD: prism
+      POSTGRES_DB: prism
+    volumes:
+      - prism-pg:/var/lib/postgresql/data
+
+volumes:
+  prism-data:
+  prism-pg:
